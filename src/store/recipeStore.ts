@@ -38,6 +38,7 @@ export const useRecipeStore = create<RecipeState>()((set, get) => ({
   },
 
   addRecipe: async (input) => {
+    await get().loadRecipes()
     const nextId = Math.max(0, ...get().recipes.map((r) => r.id)) + 1
     const created = await createRecipe({ ...input, id: nextId })
     set({ recipes: [...get().recipes, created] })

@@ -74,6 +74,7 @@ function RecipeDetailPage() {
       </ol>
 
       <div className="actions">
+                <Link className="button-link" to={`/recipes/${recipe.id}/edit`}>Edit recipe</Link>
         {!confirming ? (
           <button type="button" className="button-danger" onClick={() => setConfirming(true)}>
             Delete recipe

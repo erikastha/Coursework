@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import RecipeCard from '../components/RecipeCard'
 import { useRecipeStore } from '../store/recipeStore'
@@ -12,6 +13,7 @@ function RecipesPage() {
   return (
     <section>
       <h1>Recipes</h1>
+            <Link className="button-link" to="/recipes/new">Add recipe</Link>
 
       {loading && <p role="status">Loading recipes...</p>}
 
