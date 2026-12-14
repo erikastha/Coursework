@@ -1,19 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import RecipeCard from '../components/RecipeCard'
-import { fetchRecipes } from '../services/recipeService'
-import type { Recipe } from '../types/recipe'
+import { useRecipeStore } from '../store/recipeStore'
 
 function RecipesPage() {
-  const [recipes, setRecipes] = useState<Recipe[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { recipes, loading, error, loadRecipes } = useRecipeStore()
 
   useEffect(() => {
-    fetchRecipes()
-      .then(setRecipes)
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [])
+    loadRecipes()
+  }, [loadRecipes])
 
   return (
     <section>

@@ -1,20 +1,33 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { fetchRecipeById } from '../services/recipeService'
-import type { Recipe } from '../types/recipe'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useRecipeStore } from '../store/recipeStore'
 
 function RecipeDetailPage() {
   const { id } = useParams()
-  const [recipe, setRecipe] = useState<Recipe | undefined>(undefined)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const navigate = useNavigate()
+  const { recipes, loading, error, loadRecipes, removeRecipe } = useRecipeStore()
+  const [confirming, setConfirming] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetchRecipeById(Number(id))
-      .then(setRecipe)
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [id])
+    loadRecipes()
+  }, [loadRecipes])
+
+  const recipe = recipes.find((r) => r.id === Number(id))
+
+  async function handleDelete() {
+    if (!recipe) return
+    setDeleting(true)
+    setDeleteError(null)
+    try {
+      await removeRecipe(recipe.id)
+      navigate('/recipes')
+    } catch {
+      setDeleteError('Could not delete this recipe. Please try again.')
+      setDeleting(false)
+    }
+  }
 
   if (loading) return <p role="status">Loading recipe...</p>
 
@@ -59,6 +72,35 @@ function RecipeDetailPage() {
           <li key={step}>{step}</li>
         ))}
       </ol>
+
+      <div className="actions">
+        {!confirming ? (
+          <button type="button" className="button-danger" onClick={() => setConfirming(true)}>
+            Delete recipe
+          </button>
+        ) : (
+          <>
+            <p>Delete this recipe? This can't be undone.</p>
+            <button
+              type="button"
+              className="button-danger"
+              onClick={handleDelete}
+              disabled={deleting}
+            >
+              {deleting ? 'Deleting...' : 'Yes, delete'}
+            </button>
+            <button type="button" onClick={() => setConfirming(false)} disabled={deleting}>
+              Cancel
+            </button>
+          </>
+        )}
+      </div>
+
+      {deleteError && (
+        <p role="alert" className="message-error">
+          {deleteError}
+        </p>
+      )}
     </article>
   )
 }

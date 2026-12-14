@@ -1,5 +1,9 @@
 import type { Recipe } from '../types/recipe'
 
+// There is no real server, so create, update and delete are simulated.
+// The small delay imitates a network request.
+const delay = (ms = 300) => new Promise((resolve) => setTimeout(resolve, ms))
+
 export async function fetchRecipes(): Promise<Recipe[]> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/recipes.json`)
 
@@ -10,7 +14,17 @@ export async function fetchRecipes(): Promise<Recipe[]> {
   return response.json()
 }
 
-export async function fetchRecipeById(id: number): Promise<Recipe | undefined> {
-  const recipes = await fetchRecipes()
-  return recipes.find((recipe) => recipe.id === id)
+export async function createRecipe(recipe: Recipe): Promise<Recipe> {
+  await delay()
+  return recipe
+}
+
+export async function updateRecipe(recipe: Recipe): Promise<Recipe> {
+  await delay()
+  return recipe
+}
+
+export async function deleteRecipe(id: number): Promise<number> {
+  await delay()
+  return id
 }
