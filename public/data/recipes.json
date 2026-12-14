@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "title": "Chicken Momo",
+    "category": "Dinner",
+    "description": "Juicy steamed dumplings filled with spiced minced chicken.",
+    "prepTimeMinutes": 65,
+    "servings": 4,
+    "difficulty": "Medium",
+    "ingredients": ["2 cups flour", "300g minced chicken", "1 onion, finely chopped", "1 tsp ginger-garlic paste", "Salt, pepper and oil"],
+    "steps": ["Knead flour with water into a soft dough and rest it.", "Mix the chicken, onion, paste, salt, pepper and oil for the filling.", "Roll small circles, add filling and pleat to seal.", "Steam for 15 minutes and serve with spicy chutney."]
+  },
+  {
+    "id": 2,
+    "title": "Dal Bhat",
+    "category": "Lunch",
+    "description": "Everyday lentil soup served with steamed rice.",
+    "prepTimeMinutes": 45,
+    "servings": 4,
+    "difficulty": "Medium",
+    "ingredients": ["1 cup lentils", "2 cups rice", "1 tsp turmeric", "1 tsp cumin seeds", "2 cloves garlic"],
+    "steps": ["Boil the lentils with turmeric and salt until soft.", "Cook the rice separately until fluffy.", "Fry cumin and garlic in oil and pour over the dal.", "Serve the dal over rice."]
+  },
+  {
+    "id": 3,
+    "title": "Fluffy Pancakes",
+    "category": "Breakfast",
+    "description": "Soft, thick pancakes that are ready in 20 minutes.",
+    "prepTimeMinutes": 20,
+    "servings": 4,
+    "difficulty": "Easy",
+    "ingredients": ["1 cup flour", "1 cup milk", "1 egg", "1 tbsp sugar", "1 tsp baking powder"],
+    "steps": ["Whisk all the ingredients into a smooth batter.", "Heat a lightly oiled pan.", "Pour in a ladle of batter and cook until bubbles form.", "Flip and cook until golden."]
+  },
+  {
+    "id": 4,
+    "title": "Chocolate Brownies",
+    "category": "Dessert",
+    "description": "Rich, fudgy brownies with a crisp top.",
+    "prepTimeMinutes": 40,
+    "servings": 8,
+    "difficulty": "Medium",
+    "ingredients": ["150g dark chocolate", "120g butter", "150g sugar", "2 eggs", "80g flour"],
+    "steps": ["Melt the chocolate and butter together and let it cool.", "Whisk in the sugar and eggs.", "Fold in the flour and pour into a lined tin.", "Bake at 180C for 25 minutes."]
+  },
+  {
+    "id": 5,
+    "title": "Spaghetti Bolognese",
+    "category": "Dinner",
+    "description": "Classic pasta with a slow-cooked meat and tomato sauce.",
+    "prepTimeMinutes": 45,
+    "servings": 4,
+    "difficulty": "Medium",
+    "ingredients": ["400g spaghetti", "300g minced beef", "1 onion, chopped", "400g chopped tomatoes", "2 cloves garlic"],
+    "steps": ["Fry the onion and garlic until soft.", "Brown the mince, then add the tomatoes.", "Simmer for 25 minutes.", "Boil the spaghetti and serve with the sauce."]
+  },
+  {
+    "id": 6,
+    "title": "Homemade Pizza",
+    "category": "Snack",
+    "description": "A crispy-edged pizza with tomato sauce and melted cheese.",
+    "prepTimeMinutes": 75,
+    "servings": 4,
+    "difficulty": "Hard",
+    "ingredients": ["300g pizza dough", "1/2 cup tomato sauce", "200g mozzarella, grated", "1 tsp dried oregano", "Olive oil"],
+    "steps": ["Heat the oven to its highest setting.", "Stretch the dough into a round on a floured tray.", "Spread the sauce and scatter the cheese and oregano.", "Bake for 10 to 12 minutes until golden and bubbling."]
+  },
+  {
+    "id": 7,
+    "title": "Crispy French Fries",
+    "category": "Snack",
+    "description": "Golden, crunchy fries cooked twice for the best texture.",
+    "prepTimeMinutes": 40,
+    "servings": 3,
+    "difficulty": "Medium",
+    "ingredients": ["4 large potatoes", "Oil for frying", "Salt"],
+    "steps": ["Cut the potatoes into even sticks and soak them in cold water for 20 minutes.", "Dry the sticks very well.", "Fry at a low heat until soft but not coloured, then remove.", "Fry again at a high heat until golden and crisp, then salt."]
+  },
+    {
+    "id": 8,
+    "title": "Cheesecake",
+    "category": "Dessert",
+    "description": "A rich, creamy cheesecake on a crunchy biscuit base.",
+    "prepTimeMinutes": 90,
+    "servings": 8,
+    "difficulty": "Medium",
+    "ingredients": ["200g digestive biscuits, crushed", "100g butter, melted", "500g cream cheese", "150g sugar", "3 eggs", "1 tsp vanilla extract", "150ml sour cream"],
+    "steps": ["Heat the oven to 160C.", "Mix the crushed biscuits with the melted butter and press into the base of a lined tin.", "Beat the cream cheese and sugar until smooth, then add the eggs, vanilla and sour cream.", "Pour over the base and bake for 45 to 50 minutes until set but still slightly wobbly in the middle.", "Cool, then chill for at least 4 hours before serving."]
+  },
+  {
+    "id": 9,
+    "title": "Omelette",
+    "category": "Breakfast",
+    "description": "A quick spiced omelette with onion, tomato and green chilli.",
+    "prepTimeMinutes": 10,
+    "servings": 1,
+    "difficulty": "Easy",
+    "ingredients": ["2 eggs", "1 small onion, chopped", "1 tomato, chopped", "1 green chilli, chopped", "Salt and turmeric"],
+    "steps": ["Beat the eggs with salt and a pinch of turmeric.", "Mix in the onion, tomato and chilli.", "Pour into a hot oiled pan and cook until set.", "Fold and serve hot."]
+  },
+  {
+    "id": 10,
+    "title": "Vegetable Fried Rice",
+    "category": "Lunch",
+    "description": "A fast way to turn leftover rice into a full meal.",
+    "prepTimeMinutes": 20,
+    "servings": 2,
+    "difficulty": "Easy",
+    "ingredients": ["2 cups cooked rice", "1 carrot, diced", "1/2 cup peas", "2 tbsp soy sauce", "2 spring onions"],
+    "steps": ["Stir-fry the carrot and peas in a hot pan.", "Add the rice and break up any lumps.", "Pour in the soy sauce and mix well.", "Top with chopped spring onions."]
+  }
+]
