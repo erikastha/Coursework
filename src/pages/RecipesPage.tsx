@@ -1,10 +1,12 @@
-import { Link } from 'react-router-dom'
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import RecipeCard from '../components/RecipeCard'
+import { useAuthStore } from '../store/authStore'
 import { useRecipeStore } from '../store/recipeStore'
 
 function RecipesPage() {
   const { recipes, loading, error, loadRecipes } = useRecipeStore()
+  const token = useAuthStore((state) => state.token)
 
   useEffect(() => {
     loadRecipes()
@@ -13,7 +15,19 @@ function RecipesPage() {
   return (
     <section>
       <h1>Recipes</h1>
-            <Link className="button-link" to="/recipes/new">Add recipe</Link>
+
+      <p className="notice">
+        Demo note: there is no real server, so changes are kept in memory only and
+        are lost when you refresh the page.
+      </p>
+
+      {token ? (
+        <Link className="button-link" to="/recipes/new">Add recipe</Link>
+      ) : (
+        <p>
+          <Link to="/login">Log in</Link> to add, edit or delete recipes.
+        </p>
+      )}
 
       {loading && <p role="status">Loading recipes...</p>}
 

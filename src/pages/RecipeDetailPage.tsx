@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useAuthStore } from '../store/authStore'
 import { useRecipeStore } from '../store/recipeStore'
 
 function RecipeDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { recipes, loading, error, loadRecipes, removeRecipe } = useRecipeStore()
+  const token = useAuthStore((state) => state.token)
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -17,7 +19,7 @@ function RecipeDetailPage() {
   const recipe = recipes.find((r) => r.id === Number(id))
 
   async function handleDelete() {
-    if (!recipe) return
+    if (!recipe || !token) return
     setDeleting(true)
     setDeleteError(null)
     try {
@@ -73,29 +75,36 @@ function RecipeDetailPage() {
         ))}
       </ol>
 
-      <div className="actions">
-                <Link className="button-link" to={`/recipes/${recipe.id}/edit`}>Edit recipe</Link>
-        {!confirming ? (
-          <button type="button" className="button-danger" onClick={() => setConfirming(true)}>
-            Delete recipe
-          </button>
-        ) : (
-          <>
-            <p>Delete this recipe? This can't be undone.</p>
-            <button
-              type="button"
-              className="button-danger"
-              onClick={handleDelete}
-              disabled={deleting}
-            >
-              {deleting ? 'Deleting...' : 'Yes, delete'}
+      {token ? (
+        <div className="actions">
+          <Link className="button-link" to={`/recipes/${recipe.id}/edit`}>Edit recipe</Link>
+
+          {!confirming ? (
+            <button type="button" className="button-danger" onClick={() => setConfirming(true)}>
+              Delete recipe
             </button>
-            <button type="button" onClick={() => setConfirming(false)} disabled={deleting}>
-              Cancel
-            </button>
-          </>
-        )}
-      </div>
+          ) : (
+            <>
+              <p>Delete this recipe? This can't be undone.</p>
+              <button
+                type="button"
+                className="button-danger"
+                onClick={handleDelete}
+                disabled={deleting}
+              >
+                {deleting ? 'Deleting...' : 'Yes, delete'}
+              </button>
+              <button type="button" onClick={() => setConfirming(false)} disabled={deleting}>
+                Cancel
+              </button>
+            </>
+          )}
+        </div>
+      ) : (
+        <p className="notice">
+          <Link to="/login">Log in</Link> to edit or delete this recipe.
+        </p>
+      )}
 
       {deleteError && (
         <p role="alert" className="message-error">
