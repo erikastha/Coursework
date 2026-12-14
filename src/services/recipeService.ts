@@ -9,3 +9,8 @@ export async function fetchRecipes(): Promise<Recipe[]> {
 
   return response.json()
 }
+
+export async function fetchRecipeById(id: number): Promise<Recipe | undefined> {
+  const recipes = await fetchRecipes()
+  return recipes.find((recipe) => recipe.id === id)
+}

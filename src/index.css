@@ -90,3 +90,6 @@ main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem; }
 @media (min-width: 1000px) {
   .recipe-grid { grid-template-columns: repeat(3, 1fr); }
 }
+.recipe-detail h1 { margin: 0.25rem 0 0.5rem; }
+.recipe-detail h2 { margin-top: 2rem; }
+.recipe-detail li { margin-bottom: 0.5rem; }
