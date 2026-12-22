@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import type { ChangeEvent, FormEvent, ReactNode } from 'react'
+import type { ChangeEvent, FormEvent } from 'react'
 import type { Difficulty, RecipeInput } from '../types/recipe'
+import FormField from './FormField'
 
 interface RecipeFormProps {
   initialValues?: RecipeInput
@@ -76,27 +77,6 @@ function validate(values: FormValues): FormErrors {
   return errors
 }
 
-interface FieldProps {
-  id: string
-  label: string
-  error?: string
-  children: ReactNode
-}
-
-function Field({ id, label, error, children }: FieldProps) {
-  return (
-    <div className="form-field">
-      <label htmlFor={id}>{label}</label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} className="field-error">
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
-
 function RecipeForm({ initialValues, submitLabel, onSubmit }: RecipeFormProps) {
   const [values, setValues] = useState<FormValues>(toFormValues(initialValues))
   const [errors, setErrors] = useState<FormErrors>({})
@@ -156,12 +136,12 @@ function RecipeForm({ initialValues, submitLabel, onSubmit }: RecipeFormProps) {
         </p>
       )}
 
-      <Field id="title" label="Title" error={errors.title}>
+      <FormField id="title" label="Title" error={errors.title}>
         <input type="text" {...fieldProps('title')} />
-      </Field>
+      </FormField>
 
       <div className="form-row">
-        <Field id="category" label="Category">
+        <FormField id="category" label="Category">
           <select {...fieldProps('category')}>
             {categories.map((category) => (
               <option key={category} value={category}>
@@ -169,9 +149,9 @@ function RecipeForm({ initialValues, submitLabel, onSubmit }: RecipeFormProps) {
               </option>
             ))}
           </select>
-        </Field>
+        </FormField>
 
-        <Field id="difficulty" label="Difficulty">
+        <FormField id="difficulty" label="Difficulty">
           <select {...fieldProps('difficulty')}>
             {difficulties.map((level) => (
               <option key={level} value={level}>
@@ -179,30 +159,30 @@ function RecipeForm({ initialValues, submitLabel, onSubmit }: RecipeFormProps) {
               </option>
             ))}
           </select>
-        </Field>
+        </FormField>
       </div>
 
-      <Field id="description" label="Description" error={errors.description}>
+      <FormField id="description" label="Description" error={errors.description}>
         <textarea rows={3} {...fieldProps('description')} />
-      </Field>
+      </FormField>
 
       <div className="form-row">
-        <Field id="prepTimeMinutes" label="Prep time (minutes)" error={errors.prepTimeMinutes}>
+        <FormField id="prepTimeMinutes" label="Prep time (minutes)" error={errors.prepTimeMinutes}>
           <input type="number" {...fieldProps('prepTimeMinutes')} />
-        </Field>
+        </FormField>
 
-        <Field id="servings" label="Servings" error={errors.servings}>
+        <FormField id="servings" label="Servings" error={errors.servings}>
           <input type="number" {...fieldProps('servings')} />
-        </Field>
+        </FormField>
       </div>
 
-      <Field id="ingredients" label="Ingredients (one per line)" error={errors.ingredients}>
+      <FormField id="ingredients" label="Ingredients (one per line)" error={errors.ingredients}>
         <textarea rows={6} {...fieldProps('ingredients')} />
-      </Field>
+      </FormField>
 
-      <Field id="steps" label="Steps (one per line)" error={errors.steps}>
+      <FormField id="steps" label="Steps (one per line)" error={errors.steps}>
         <textarea rows={6} {...fieldProps('steps')} />
-      </Field>
+      </FormField>
 
       {submitError && (
         <p role="alert" className="message-error">

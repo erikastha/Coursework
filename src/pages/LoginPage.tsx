@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import FormField from '../components/FormField'
 import { useAuthStore } from '../store/authStore'
 
 interface LoginErrors {
@@ -66,8 +67,7 @@ function LoginPage() {
           </p>
         )}
 
-        <div className="form-field">
-          <label htmlFor="username">Username</label>
+        <FormField id="username" label="Username" error={errors.username}>
           <input
             id="username"
             type="text"
@@ -77,15 +77,9 @@ function LoginPage() {
             aria-invalid={errors.username ? true : undefined}
             aria-describedby={errors.username ? 'username-error' : undefined}
           />
-          {errors.username && (
-            <p id="username-error" className="field-error">
-              {errors.username}
-            </p>
-          )}
-        </div>
+        </FormField>
 
-        <div className="form-field">
-          <label htmlFor="password">Password</label>
+        <FormField id="password" label="Password" error={errors.password}>
           <input
             id="password"
             type="password"
@@ -95,12 +89,7 @@ function LoginPage() {
             aria-invalid={errors.password ? true : undefined}
             aria-describedby={errors.password ? 'password-error' : undefined}
           />
-          {errors.password && (
-            <p id="password-error" className="field-error">
-              {errors.password}
-            </p>
-          )}
-        </div>
+        </FormField>
 
         <button type="submit" className="button-primary" disabled={submitting}>
           {submitting ? 'Signing in...' : 'Log in'}
