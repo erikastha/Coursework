@@ -207,3 +207,14 @@ button,
   display: inline-flex;
   align-items: center;
 }
+.filters {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+}
+.filters .form-field { margin-bottom: 0; }
+
+@media (min-width: 700px) {
+  .filters { grid-template-columns: 2fr 1fr; }
+}
