@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import RecipeForm from '../components/RecipeForm'
+import StatusMessage from '../components/StatusMessage'
 import { useRecipeStore } from '../store/recipeStore'
 import type { RecipeInput } from '../types/recipe'
 
@@ -21,13 +22,14 @@ function EditRecipePage() {
     navigate(`/recipes/${recipe.id}`)
   }
 
-  if (loading) return <p role="status">Loading recipe...</p>
+  if (loading) return <StatusMessage type="loading" message="Loading recipe..." />
 
   if (error) {
     return (
-      <p role="alert" className="message-error">
-        Something went wrong: {error} Please refresh the page and try again.
-      </p>
+      <StatusMessage
+        type="error"
+        message={`Something went wrong: ${error} Please refresh the page and try again.`}
+      />
     )
   }
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import { useRecipeStore } from '../store/recipeStore'
+import StatusMessage from '../components/StatusMessage'
 
 function RecipeDetailPage() {
   const { id } = useParams()
@@ -33,11 +34,14 @@ function RecipeDetailPage() {
 
   if (loading) return <p role="status">Loading recipe...</p>
 
+  if (loading) return <StatusMessage type="loading" message="Loading recipe..." />
+
   if (error) {
     return (
-      <p role="alert" className="message-error">
-        Something went wrong: {error} Please refresh the page and try again.
-      </p>
+      <StatusMessage
+        type="error"
+        message={`Something went wrong: ${error} Please refresh the page and try again.`}
+      />
     )
   }
 

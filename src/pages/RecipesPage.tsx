@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import RecipeCard from '../components/RecipeCard'
+import StatusMessage from '../components/StatusMessage'
 import { useAuthStore } from '../store/authStore'
 import { useRecipeStore } from '../store/recipeStore'
 
@@ -29,12 +30,13 @@ function RecipesPage() {
         </p>
       )}
 
-      {loading && <p role="status">Loading recipes...</p>}
+      {loading && <StatusMessage type="loading" message="Loading recipes..." />}
 
       {error && (
-        <p role="alert" className="message-error">
-          Something went wrong: {error} Please refresh the page and try again.
-        </p>
+        <StatusMessage
+          type="error"
+          message={`Something went wrong: ${error} Please refresh the page and try again.`}
+        />
       )}
 
       {!loading && !error && recipes.length === 0 && (
